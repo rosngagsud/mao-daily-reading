@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国社会各阶级的分析 · 旁批</title>
+<style>
+  :root{
+    --ink:#1f1c18;
+    --sub:#6b6357;
+    --line:#e0d9cc;
+    --bg:#faf7f0;
+    --paper:#fffdf8;
+    --note-bg:#f4f1e8;
+    --note-line:#b8975a;
+    --accent:#8a2f2a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,"Microsoft YaHei",serif;
+    font-size:17px;
+    line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px;}
+
+  /* ---------- 页头 ---------- */
+  header{
+    border-bottom:2px solid var(--ink);
+    padding:44px 0 20px;
+    margin-bottom:8px;
+  }
+  .kicker{
+    font-size:13px;letter-spacing:.18em;color:var(--sub);
+    font-family:system-ui,sans-serif;margin-bottom:12px;
+  }
+  h1{font-size:32px;margin:0 0 10px;font-weight:700;letter-spacing:.02em;}
+  .meta{font-size:14px;color:var(--sub);font-family:system-ui,sans-serif;}
+  .meta span{margin-right:16px;}
+
+  /* ---------- 控制条 ---------- */
+  .bar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:16px 0;border-bottom:1px solid var(--line);
+    margin-bottom:34px;font-family:system-ui,sans-serif;font-size:13px;color:var(--sub);
+  }
+  button{
+    font-family:system-ui,sans-serif;font-size:13px;
+    background:var(--paper);color:var(--ink);
+    border:1px solid var(--line);border-radius:4px;
+    padding:6px 14px;cursor:pointer;
+  }
+  button:hover{border-color:var(--ink);}
+
+  /* ---------- 引文（题解） ---------- */
+  .abstract{
+    background:var(--paper);border:1px solid var(--line);
+    border-left:4px solid var(--accent);
+    padding:20px 24px;margin:0 0 40px;
+    font-size:15.5px;line-height:1.85;
+  }
+  .abstract h2{
+    font-size:13px;letter-spacing:.14em;color:var(--accent);
+    margin:0 0 12px;font-family:system-ui,sans-serif;font-weight:600;
+  }
+  .abstract p{margin:0 0 10px;}
+  .abstract p:last-child{margin-bottom:0;}
+
+  /* ---------- 正文网格 ---------- */
+  .row{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 300px;
+    gap:0 34px;
+    padding:22px 0;
+    border-top:1px solid var(--line);
+  }
+  .row:first-of-type{border-top:none;}
+
+  .text p{margin:0;text-indent:2em;}
+  .text p.flush{text-indent:0;}
+
+  .note{
+    font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+    font-size:13.5px;line-height:1.8;color:#3d3830;
+    background:var(--note-bg);
+    border-left:3px solid var(--note-line);
+    border-radius:0 4px 4px 0;
+    padding:12px 14px;
+    align-self:start;
+  }
+  .note .tag{
+    display:inline-block;
+    font-size:10.5px;letter-spacing:.12em;
+    color:#fff;background:var(--note-line);
+    border-radius:3px;padding:1px 7px;margin-bottom:8px;
+  }
+  .note p{margin:0 0 8px;}
+  .note p:last-child{margin-bottom:0;}
+  .note b{color:var(--accent);font-weight:600;}
+
+  /* 隐藏批注 */
+  body.hide-notes .note{display:none;}
+  body.hide-notes .row{grid-template-columns:minmax(0,1fr);max-width:680px;}
+
+  /* 正文限制宽度，阅读更舒服 */
+  .row .text{max-width:660px;}
+
+  /* ---------- 结尾 ---------- */
+  .outro{
+    margin-top:56px;padding-top:32px;border-top:2px solid var(--ink);
+  }
+  .outro h2{font-size:20px;margin:0 0 18px;}
+  .outro ol{padding-left:1.4em;margin:0;font-size:16px;}
+  .outro li{margin-bottom:12px;}
+  .outro li b{color:var(--accent);}
+
+  footer{
+    margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:system-ui,sans-serif;font-size:13px;color:var(--sub);
+  }
+
+  /* ---------- 窄屏 ---------- */
+  @media (max-width:820px){
+    body{font-size:16.5px;}
+    .wrap{padding:0 16px 60px;}
+    h1{font-size:25px;}
+    .row{grid-template-columns:minmax(0,1fr);gap:14px 0;padding:20px 0;}
+    .row .text{max-width:none;}
+    .note{border-left-width:3px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">毛选每日精读 · 001</div>
+  <h1>中国社会各阶级的分析</h1>
+  <div class="meta">
+    <span>毛泽东 · 一九二五年十二月一日</span>
+    <span>《毛泽东选集》第一卷 · 开篇</span>
+  </div>
+</header>
+
+<div class="bar">
+  <button id="toggle">隐藏批注</button>
+  <span>正文全文在左，旁批在右。批注为我的解读，非原文。</span>
+</div>
+
+<div class="abstract">
+  <h2>题 解</h2>
+  <p>毛泽东此文是为反对当时党内存在着的两种倾向而写的。当时党内的第一种倾向，以陈独秀为代表，只注意同国民党合作，忘记了农民，这是右倾机会主义。第二种倾向，以张国焘为代表，只注意工人运动，同样忘记了农民，这是“左”倾机会主义。</p>
+  <p>这两种机会主义都感觉自己力量不足，而<b>不知道到何处去寻找力量，到何处去取得广大的同盟军</b>。毛泽东指出中国无产阶级的最广大和最忠实的同盟军是农民，这样就解决了中国革命中的最主要的同盟军问题。</p>
+</div>
+
+<!-- ============ 正文开始 ============ -->
+
+<div class="row">
+  <div class="text">
+    <p>谁是我们的敌人？谁是我们的朋友？这个问题是革命的首要问题。中国过去一切革命斗争成效甚少，其基本原因就是因为不能团结真正的朋友，以攻击真正的敌人。革命党是群众的向导，在革命中未有革命党领错了路而革命不失败的。我们的革命要有不领错路和一定成功的把握，不可不注意团结我们的真正的朋友，以攻击我们的真正的敌人。我们要分辨真正的敌友，不可不将中国社会各阶级的经济地位及其对于革命的态度，作一个大概的分析。</p>
+  </div>
+  <div class="note">
+    <span class="tag">破 题</span>
+    <p>开篇不喊口号，先问“谁是敌人、谁是朋友”。他把百年失败的账，不算在勇气和牺牲上，算在<b>判断力</b>上——方向错了，努力是负资产。</p>
+    <p>更关键的是最后一句的顺序：<b>经济地位在前，政治态度在后</b>。别问“他支持谁”，先问“他靠什么活着”。</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="text">
+    <p>中国社会各阶级的情况是怎样的呢？</p>
+  </div>
+  <div class="note">
+    <span class="tag">结 构</span>
+    <p>一句设问过渡，全文从此变成一张<b>清单</b>：六条线，逐一判定。</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="text">
+    <p>地主阶级和买办阶级。在经济落后的半殖民地的中国，地主阶级和买办阶级完全是国际资产阶级的附庸，其生存和发展，是附属于帝国主义的。这些阶级代表中国最落后的和最反动的生产关系，阻碍中国生产力的发展。他们和中国革命的目的完全不相容。特别是大地主阶级和大买办阶级，他们始终站在帝国主义一边，是极端的反革命派。其政治代表是国家主义派和国民党右派。</p>
+  </div>
+  <div class="note">
+    <span class="tag">判 定 · 敌人</span>
+    <p>定性的依据不是“人品坏”，而是“<b>生存和发展附属于帝国主义</b>”——靠谁吃饭，就替谁说话。利益结构决定立场。</p>
+    <p>留意“<b>特别是</b>大地主阶级和大买办阶级”：他在做阶级内部的<b>再分层</b>，没有一刀切。整篇的高明之处，就在这种颗粒度上。</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="text">
+    <p>中产阶级。这个阶级代表中国城乡资本主义的生产关系。中产阶级主要是指民族资产阶级，他们对于中国革命具有矛盾的态度：他们在受外资打击、军阀压迫感觉痛苦时，需要革命，赞成反帝国主义反军阀的革命运动；但是当着革命在国内有本国无产阶级的勇猛参加，在国外有国际无产阶级的积极援助，对于其欲达到大资产阶级地位的阶级的发展感觉到威胁时，他们又怀疑革命。其政治主张为实现民族资产阶级一阶级统治的国家。有一个自称为戴季陶“真实信徒”的，在北京《晨报》上发表议论说：“举起你的左手打倒帝国主义，举起你的右手打倒共产党。”这两句话，画出了这个阶级的矛盾惶遽状态。他们反对以阶级斗争学说解释国民党的民生主义，他们反对国民党联俄和容纳共产党及左派分子。但是这个阶级的企图——实现民族资产阶级统治的国家，是完全行不通的，因为现在世界上的局面，是革命和反革命两大势力作最后斗争的局面。这两大势力竖起了两面大旗：一面是红色的革命的大旗，第三国际高举着，号召全世界一切被压迫阶级集合于其旗帜之下；一面是白色的反革命的大旗，国际联盟高举着，号召全世界一切反革命分子集合于其旗帜之下。那些中间阶级，必定很快地分化，或者向左跑入革命派，或者向右跑入反革命派，没有他们“独立”的余地。所以，中国的中产阶级，以其本阶级为主体的“独立”革命思想，仅仅是一个幻想。</p>
+  </div>
+  <div class="note">
+    <span class="tag">全 篇 最 精 彩</span>
+    <p>“左手打倒帝国主义，右手打倒共产党”——两句引语，画出“<b>矛盾惶遽</b>”。他的判断是：这不是蠢，是<b>两面受压的真实处境</b>。</p>
+    <p>然后是冷到骨头里的判决：两大势力对立之下，中间道路<b>在结构上没有生存空间</b>，必定分化。</p>
+    <p>→ <b>可迁移</b>：中间态不是不能待，是<b>不能长期待</b>。待久了，两边都把你当外人。</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="text">
+    <p>小资产阶级。如自耕农，手工业主，小知识阶层——学生界、中小学教员、小员司、小事务员、小律师，小商人等都属于这一类。这一个阶级，在人数上，在阶级性上，都值得大大注意。自耕农和手工业主所经营的，都是小生产的经济。这个小资产阶级内的各阶层虽然同处在小资产阶级经济地位，但有三个不同的部分。第一部分是有余钱剩米的，即用其体力或脑力劳动所得，除自给外，每年有余剩。这种人发财观念极重，对赵公元帅礼拜最勤，虽不妄想发大财，却总想爬上中产阶级地位。他们看见那些受人尊敬的小财东，往往垂着一尺长的涎水。这种人胆子小，他们怕官，也有点怕革命。因为他们的经济地位和中产阶级颇接近，故对于中产阶级的宣传颇相信，对于革命取怀疑的态度。这一部分人在小资产阶级中占少数，是小资产阶级的右翼。第二部分是在经济上大体上可以自给的。这一部分人比较第一部分人大不相同，他们也想发财，但是赵公元帅总不让他们发财，而且因为近年以来帝国主义、军阀、封建地主、买办大资产阶级的压迫和剥削，他们感觉现在的世界已经不是从前的世界。他们觉得现在如果只使用和从前相等的劳动，就会不能维持生活。必须增加劳动时间，每天起早散晚，对于职业加倍注意，方能维持生活。他们有点骂人了，骂洋人叫“洋鬼子”，骂军阀叫“抢钱司令”，骂土豪劣绅叫“为富不仁”。对于反帝国主义反军阀的运动，仅怀疑其未必成功（理由是：洋人和军阀的来头那么大），不肯贸然参加，取了中立的态度，但是绝不反对革命。这一部分人数甚多，大概占小资产阶级的一半。第三部分是生活下降的。这一部分人好些大概原先是所谓殷实人家，渐渐变得仅仅可以保住，渐渐变得生活下降了。他们每逢年终结账一次，就吃惊一次，说：“咳，又亏了！”这种人因为他们过去过着好日子，后来逐年下降，负债渐多，渐次过着凄凉的日子，“瞻念前途，不寒而栗”。这种人在精神上感觉的痛苦很大，因为他们有一个从前和现在相反的比较。这种人在革命运动中颇要紧，是一个数量不小的群众，是小资产阶级的左翼。以上所说小资产阶级的三部分，对于革命的态度，在平时各不相同；但到战时，即到革命潮流高涨、可以看得见胜利的曙光时，不但小资产阶级的左派参加革命，中派亦可参加革命，即右派分子受了无产阶级和小资产阶级左派的革命大潮所裹挟，也只得附和着革命。我们从一九二五年的五卅运动和各地农民运动的经验看来，这个断定是不错的。</p>
+  </div>
+  <div class="note">
+    <span class="tag">最 见 功 力</span>
+    <p>别人把小资产阶级当一坨，他<b>切成三块</b>：</p>
+    <p>① 有余钱剩米 → 怕官、怕革命（右翼）<br>
+       ② 刚够自给 → 骂娘，但中立不反对（中派）<br>
+       ③ 生活下降 → 痛苦，“在革命运动中颇要紧”（左翼）</p>
+    <p>“每逢年终结账一次，就吃惊一次”——用<b>具体动作</b>写心理，比一百个形容词有力。</p>
+    <p>最实用的一句在末段：看得见胜利曙光时，连右派也“只得附和”。<br>→ <b>立场跟着胜率走。说服无效，示范有效。</b></p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="text">
+    <p>半无产阶级。此处所谓半无产阶级，包含：（一）绝大部分半自耕农，（二）贫农，（三）小手工业者，（四）店员，（五）小贩等五种。绝大部分半自耕农和贫农是农村中一个数量极大的群众。所谓农民问题，主要就是他们的问题。半自耕农、贫农和小手工业者所经营的，都是更细小的小生产的经济。绝大部分半自耕农和贫农虽同属半无产阶级，但其经济状况仍有上、中、下三个细别。半自耕农，其生活苦于自耕农，因其食粮每年大约有一半不够，须租别人田地，或者出卖一部分劳动力，或经营小商，以资弥补。春夏之间，青黄不接，高利向别人借债，重价向别人籴粮，较之自耕农的无求于人，自然景遇要苦，但是优于贫农。因为贫农无土地，每年耕种只得收获之一半或不足一半；半自耕农则租于别人的部分虽只收获一半或不足一半，然自有的部分却可全得。故半自耕农的革命性优于自耕农而不及贫农。贫农是农村中的佃农，受地主的剥削。其经济地位又分两部分。一部分贫农有比较充足的农具和相当数量的资金。此种农民，每年劳动结果，自己可得一半。不足部分，可以种杂粮、捞鱼虾、饲鸡豕，或出卖一部分劳动力，勉强维持生活，于艰难竭蹶之中，存聊以卒岁之想。故其生活苦于半自耕农，然较另一部分贫农为优。其革命性，则优于半自耕农而不及另一部分贫农。所谓另一部分贫农，则既无充足的农具，又无资金，肥料不足，土地歉收，送租之外，所得无几，更需要出卖一部分劳动力。荒时暴月，向亲友乞哀告怜，借得几斗几升，敷衍三日五日，债务丛集，如牛负重。他们是农民中极艰苦者，极易接受革命的宣传。小手工业者所以称为半无产阶级，是因为他们虽然自有简单的生产手段，且系一种自由职业，但他们也常常被迫出卖一部分劳动力，其经济地位略与农村中的贫农相当。因其家庭负担之重，工资和生活费用之不相称，时有贫困的压迫和失业的恐慌，和贫农亦大致相同。店员是商店的雇员，以微薄的薪资，供家庭的费用，物价年年增长，薪给往往须数年一增，偶与此辈倾谈，便见叫苦不迭。其地位和贫农及小手工业者不相上下，对于革命宣传极易接受。小贩不论肩挑叫卖，或街畔摊售，总之本小利微，吃着不够。其地位和贫农不相上下，其需要一个变更现状的革命，也和贫农相同。</p>
+  </div>
+  <div class="note">
+    <span class="tag">刻 度 与 答 案</span>
+    <p>他把痛苦排成一条<b>可测量的刻度</b>：<br>
+       半自耕农 &lt; 贫农（较好） &lt; 贫农（最差）<br>
+       革命性同向递增。</p>
+    <p>不问感受，只算“每年差多少粮、欠多少债”。形容词换成数字，判断才站得住。</p>
+    <p>这一段的真正落点只有一句：<br><b>“所谓农民问题，主要就是他们的问题。”</b><br>——这就是全文要给出的答案。</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="text">
+    <p>无产阶级。现代工业无产阶级约二百万人。中国因经济落后，故现代工业无产阶级人数不多。二百万左右的产业工人中，主要为铁路、矿山、海运、纺织、造船五种产业的工人，而其中很大一个数量是在外资产业的奴役下。工业无产阶级人数虽不多，却是中国新的生产力的代表者，是近代中国最进步的阶级，做了革命运动的领导力量。我们看四年以来的罢工运动，如海员罢工、铁路罢工、开滦和焦作煤矿罢工、沙面罢工以及“五卅”后上海香港两处的大罢工所表现的力量，就可知工业无产阶级在中国革命中所处地位的重要。他们所以能如此，第一个原因是集中。无论哪种人都不如他们的集中。第二个原因是经济地位低下。他们失了生产手段，剩下两手，绝了发财的望，又受着帝国主义、军阀、资产阶级的极残酷的待遇，所以他们特别能战斗。都市苦力工人的力量也很可注意。以码头搬运夫和人力车夫占多数，粪夫清道夫等亦属于这一类。他们除双手外，别无长物，其经济地位和产业工人相似，惟不及产业工人的集中和在生产上的重要。中国尚少新式的资本主义的农业。所谓农村无产阶级，是指长工、月工、零工等雇农而言。此等雇农不仅无土地，无农具，又无丝毫资金，只得营工度日。其劳动时间之长，工资之少，待遇之薄，职业之不安定，超过其他工人。此种人在乡村中是最感困难者，在农民运动中和贫农处于同一紧要的地位。</p>
+  </div>
+  <div class="note">
+    <span class="tag">谁 来 领 导</span>
+    <p>他先<b>诚实承认</b>：人数不多，约二百万。那凭什么当领导者？只给两个变量——</p>
+    <p>① <b>集中</b>（组织度）<br>
+       ② <b>绝了发财的望</b>（没有退路）</p>
+    <p>→ <b>影响力不来自数量，来自组织度和投入度。</b>一个小而高度协同的团队，能压过庞大而松散的群体。</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="text">
+    <p>此外，还有数量不小的游民无产者，为失了土地的农民和失了工作机会的手工业工人。他们是人类生活中最不安定者。他们在各地都有秘密组织，如闽粤的“三合会”，湘鄂黔蜀的“哥老会”，皖豫鲁等省的“大刀会”，直隶及东三省的“在理会”，上海等处的“青帮”，都曾经是他们的政治和经济斗争的互助团体。处置这一批人，是中国的困难的问题之一。这一批人很能勇敢奋斗，但有破坏性，如引导得法，可以变成一种革命力量。</p>
+  </div>
+  <div class="note">
+    <span class="tag">罕 见 的 灰 度</span>
+    <p>不美化，也不妖魔化：<b>“很能勇敢奋斗，但有破坏性”</b>，关键落在“<b>如引导得法</b>”。</p>
+    <p>一个群体不是“好的”或“坏的”，而是一个<b>有待处理的可能性</b>。</p>
+    <p>→ 遇到刺头、激进、边缘的人，先问：他的破坏性是<b>方向问题</b>还是<b>能量问题</b>？</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="text">
+    <p>综上所述，可知一切勾结帝国主义的军阀、官僚、买办阶级、大地主阶级以及附属于他们的一部分反动知识界，是我们的敌人。工业无产阶级是我们革命的领导力量。一切半无产阶级、小资产阶级，是我们最接近的朋友。那动摇不定的中产阶级，其右翼可能是我们的敌人，其左翼可能是我们的朋友——但我们要时常提防他们，不要让他们扰乱了我们的阵线。</p>
+  </div>
+  <div class="note">
+    <span class="tag">收 网</span>
+    <p>读注意<b>措辞的分辨率</b>：结构上确定的部分用“<b>是</b>”（极端反革命派）；会流动的部分用“<b>可能是</b>”“<b>时常提防</b>”。</p>
+    <p>分类不是判决书。对确定的用强判断，对流动的用概率语言并持续监控——这种分寸感本身就是水平。</p>
+  </div>
+</div>
+
+<!-- ============ 正文结束 ============ -->
+
+<div class="outro">
+  <h2>读完记住这七条</h2>
+  <ol>
+    <li><b>先分敌友，再谈行动。</b>判断力比努力更决定成败。</li>
+    <li><b>看收入结构，不看口头态度。</b>靠旧模式吃饭的人，关键节点一定拦你——这不是人品问题，是位置问题。</li>
+    <li><b>分类要细分。</b>同一顶帽子下面的人，行为可能完全相反；粗分类等于没分类。</li>
+    <li><b>把人群切三层：在变好、在原地、在变差。</b>机会几乎总在第三层——痛苦即动员力。</li>
+    <li><b>别指望说服，要制造“看得见的胜利曙光”。</b>立场跟着胜率走。</li>
+    <li><b>中间态可以待，不能久待。</b>给自己设一个选边期限。</li>
+    <li><b>结论要收得住，也要留余地。</b>确定的事用确定的词，不确定的事用概率的词。</li>
+  </ol>
+</div>
+
+<footer>
+  底本：<code>epub-md/毛泽东选集_1-7卷_含静火版/parts/02-第一卷.md</code> 第 41—99 行 · 正文全文照录，未作删节<br>
+  旁批为本人的解读与批注，非原文内容 · 毛选每日精读 001 · 10月9日
+</footer>
+
+</div>
+
+<script>
+  var btn = document.getElementById('toggle');
+  btn.addEventListener('click', function(){
+    document.body.classList.toggle('hide-notes');
+    btn.textContent = document.body.classList.contains('hide-notes') ? '显示批注' : '隐藏批注';
+  });
+</script>
+</body>
+</html>
