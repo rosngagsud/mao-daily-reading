@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>怎样分析农村阶级 · 旁批</title>
+<style>
+:root{
+  --ink:#1f1c18; --sub:#6b6357; --line:#e0d9cc; --bg:#faf7f0;
+  --paper:#fffdf8; --note-bg:#f4f1e8; --note-line:#b8975a; --accent:#8a2f2a;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,"Microsoft YaHei",serif;
+  font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px;}
+header{border-bottom:2px solid var(--ink);padding:44px 0 20px;margin-bottom:8px;}
+.kicker{font-size:13px;letter-spacing:.18em;color:var(--sub);
+  font-family:system-ui,sans-serif;margin-bottom:12px;}
+h1{font-size:32px;margin:0 0 10px;font-weight:700;letter-spacing:.02em;}
+.meta{font-size:14px;color:var(--sub);font-family:system-ui,sans-serif;}
+.meta span{margin-right:16px;}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;
+  border-bottom:1px solid var(--line);margin-bottom:28px;
+  font-family:system-ui,sans-serif;font-size:13px;color:var(--sub);}
+button{font-family:system-ui,sans-serif;font-size:13px;background:var(--paper);
+  color:var(--ink);border:1px solid var(--line);border-radius:4px;
+  padding:6px 14px;cursor:pointer;}
+button:hover{border-color:var(--ink);}
+
+/* 目录 */
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:5px;
+  padding:18px 24px;margin:0 0 40px;font-family:system-ui,sans-serif;font-size:14px;}
+.toc h2{font-size:12px;letter-spacing:.16em;color:var(--sub);margin:0 0 12px;font-weight:600;}
+.toc ol{margin:0;padding-left:1.5em;columns:2;column-gap:32px;}
+.toc li{margin-bottom:6px;line-height:1.7;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line);}
+.toc a:hover{color:var(--accent);}
+
+/* 题解 */
+.abstract{background:var(--paper);border:1px solid var(--line);
+  border-left:4px solid var(--accent);padding:20px 24px;margin:0 0 40px;
+  font-size:15.5px;line-height:1.85;}
+.abstract h2{font-size:13px;letter-spacing:.14em;color:var(--accent);margin:0 0 12px;
+  font-family:system-ui,sans-serif;font-weight:600;}
+.abstract p{margin:0;}
+
+/* 章节标题 */
+.sechead{border-top:2px solid var(--ink);margin-top:56px;padding-top:26px;}
+.sechead h2{font-size:23px;margin:0 0 4px;letter-spacing:.01em;}
+.sechead .no{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.18em;
+  color:var(--sub);display:block;margin-bottom:8px;}
+.subhead{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;}
+.subhead h3{font-size:17.5px;margin:0;color:var(--accent);letter-spacing:.01em;}
+
+/* 行 */
+.row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 34px;
+  padding:20px 0;border-top:1px solid var(--line);}
+.row.plain{border-top:none;padding-top:6px;}
+.row:first-of-type{border-top:none;}
+.text p{margin:0;text-indent:2em;max-width:660px;}
+.text p.flush{text-indent:0;}
+.note{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  font-size:13.5px;line-height:1.8;color:#3d3830;background:var(--note-bg);
+  border-left:3px solid var(--note-line);border-radius:0 4px 4px 0;
+  padding:12px 14px;align-self:start;}
+.note .tag{display:inline-block;font-size:10.5px;letter-spacing:.12em;color:#fff;
+  background:var(--note-line);border-radius:3px;padding:1px 7px;margin-bottom:8px;}
+.note p{margin:0 0 8px;}
+.note p:last-child{margin-bottom:0;}
+.note b{color:var(--accent);font-weight:600;}
+
+body.hide-notes .note{display:none;}
+body.hide-notes .row{grid-template-columns:minmax(0,1fr);max-width:680px;}
+
+/* 页尾 */
+details.originals{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;
+  font-family:system-ui,sans-serif;font-size:13.5px;line-height:1.8;color:#3d3830;}
+details.originals summary{cursor:pointer;color:var(--sub);font-size:13px;
+  letter-spacing:.06em;margin-bottom:12px;}
+details.originals ol{padding-left:1.6em;margin:0;}
+details.originals li{margin-bottom:9px;}
+.outro{margin-top:56px;padding-top:32px;border-top:2px solid var(--ink);}
+.outro h2{font-size:20px;margin:0 0 18px;}
+.outro ol{padding-left:1.4em;margin:0;font-size:16px;}
+.outro li{margin-bottom:12px;}
+.outro li b{color:var(--accent);}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+  font-family:system-ui,sans-serif;font-size:13px;color:var(--sub);line-height:1.8;}
+footer code{background:var(--note-bg);padding:1px 5px;border-radius:3px;font-size:12px;}
+
+@media (max-width:820px){
+  body{font-size:16.5px;}
+  .wrap{padding:0 16px 60px;}
+  h1{font-size:25px;}
+  .toc ol{columns:1;}
+  .row{grid-template-columns:minmax(0,1fr);gap:14px 0;padding:20px 0;}
+  .text p{max-width:none;}
+}
+</style>
+</head>
+<body><nav aria-label="篇目导航" style="max-width:1080px;margin:0 auto;padding:18px 24px 0;display:flex;gap:24px;flex-wrap:wrap;font:14px system-ui,sans-serif"><a href="index.html">← 返回目录</a> <a href="008-必须注意经济工作.html">上一篇</a> <a href="010-我们的经济政策.html">下一篇 →</a></nav>
+<div class="wrap">
+<header>
+  <div class="kicker">毛选每日精读 · 009</div>
+  <h1>怎样分析农村阶级</h1>
+  <div class="meta"><span>《毛泽东选集》第一卷</span></div>
+</header>
+<div class="bar">
+  <button id="toggle">隐藏批注</button>
+  <span>正文全文照录底本，左为原文，右为我的批注。共 6 条批注。</span>
+</div>
+<div class="abstract"><h2>题 解</h2><p>这个文件，是毛泽东一九三三年十月为纠正在土地改革工作中发生的偏向、正确地解决土地问题而写的，曾由当时中央工农民主政府通过，作为划分农村阶级成分的标准。</p></div>
+<nav class="toc"><h2>本 篇 目 录</h2><ol><li><a href="#sec1">一　地主</a></li><li><a href="#sec2">二　富农</a></li><li><a href="#sec3">三　中农</a></li><li><a href="#sec4">四　贫农</a></li><li><a href="#sec5">五　工人</a></li></ol></nav>
+<div class="sechead" id="sec1"><span class="no">第 1 节</span><h2>一　地主</h2></div>
+<div class="row"><div class="text"><p>占有土地，自己不劳动，或只有附带的劳动，而靠剥削农民为生的，叫做地主。地主剥削的方式，主要地是收取地租，此外或兼放债，或兼雇工，或兼营工商业。但对农民剥削地租是地主剥削的主要的方式。管公堂和收学租也是地租剥削的一类。</p></div><div class="note"><span class="tag">分类的标准</span><p>作者以土地占有、劳动、地租和主要生活来源来界定地主，而非仅按财产数量。此分类服务于1930年代土地政策，是历史制度中的政治分类，不宜套用于今天对个人的评价。</p></div></div>
+<div class="row plain"><div class="text"><p>有些地主虽然已破产了，但破产之后仍不劳动，依靠欺骗、掠夺或亲友接济等方法为生，而其生活状况超过普通中农者，仍然算是地主。</p></div></div>
+<div class="row plain"><div class="text"><p>军阀、官僚、土豪、劣绅是地主阶级的政治代表，是地主中特别凶恶者。富农中亦常有较小的土豪、劣绅。</p></div></div>
+<div class="row plain"><div class="text"><p>帮助地主收租管家，依靠地主剥削农民为主要的生活来源，其生活状况超过普通中农的一些人，应和地主一例看待。</p></div></div>
+<div class="row plain"><div class="text"><p>依靠高利贷剥削为主要生活来源，其生活状况超过普通中农的人，称为高利贷者，应和地主一例看待。</p></div></div>
+<div class="sechead" id="sec2"><span class="no">第 2 节</span><h2>二　富农</h2></div>
+<div class="row"><div class="text"><p>富农一般占有土地。但也有自己占有一部分土地，另租入一部分土地的。也有自己全无土地，全部土地都是租入的。富农一般都占有比较优裕的生产工具和活动资本，自己参加劳动，但经常地依靠剥削为其生活来源的一部或大部。富农的剥削方式，主要是剥削雇佣劳动（请长工）。此外，或兼以一部土地出租剥削地租，或兼放债，或兼营工商业。富农多半还管公堂。有的占有相当多的优良土地，除自己劳动之外并不雇工，而另以地租债利等方式剥削农民，此种情况也应以富农看待。富农的剥削是经常的，许多富农的剥削收入在其全部收入中并且是主要的。</p></div><div class="note"><span class="tag">富农与劳动关系</span><p>文章将占有或租用土地、参加劳动、雇佣劳动及收入来源等因素结合考察。理解一个类别时，注意作者关注的是生产关系，而非单一身份标签。</p></div></div>
+<div class="sechead" id="sec3"><span class="no">第 3 节</span><h2>三　中农</h2></div>
+<div class="row"><div class="text"><p>中农许多都占有土地。有些中农只占有一部分土地，另租入一部分土地。有些中农并无土地，全部土地都是租入的。中农自己都有相当的工具。中农的生活来源全靠自己劳动，或主要靠自己劳动。中农一般不剥削别人，许多中农还要受别人小部分地租债利等剥削。但中农一般不出卖劳动力。另一部分中农（富裕中农）则对别人有轻微的剥削，但非经常的和主要的。</p></div><div class="note"><span class="tag">中农的复杂性</span><p>中农可能自有土地，也可能租入土地；作者根据收入来源和劳动情况而非所有权单独判断。比较不同案例时要看家庭经济结构。</p></div></div>
+<div class="sechead" id="sec4"><span class="no">第 4 节</span><h2>四　贫农</h2></div>
+<div class="row"><div class="text"><p>贫农有些占有一部分土地和不完全的工具；有些全无土地，只有一些不完全的工具。一般都须租入土地来耕，受人地租、债利和小部分雇佣劳动的剥削。</p></div><div class="note"><span class="tag">贫农的处境</span><p>作者描述贫农缺少土地或工具、需要租地并出售部分劳动力。分类目的在于识别当时土地和劳动关系，但实际家庭情况可能更复杂。</p></div></div>
+<div class="row"><div class="text"><p>中农一般不要出卖劳动力，贫农一般要出卖小部分的劳动力，这是区别中农和贫农的主要标准。</p></div><div class="note"><span class="tag">边界并非机械公式</span><p>作者提出是否经常出售劳动力作为区分中农与贫农的重要标准。任何分类应用都需要结合时间、地方和具体证据，不能凭一项现象武断决定人的命运。</p></div></div>
+<div class="sechead" id="sec5"><span class="no">第 5 节</span><h2>五　工人</h2></div>
+<div class="row"><div class="text"><p>工人（雇农在内）一般全无土地和工具，有些工人有极小部分的土地和工具。工人完全地或主要地以出卖劳动力为生。</p></div><div class="note"><span class="tag">工人和雇农</span><p>这一类以出售劳动力为主要生计；文中也承认有些人仍有少量土地和工具。它提醒读者区分主要收入来源与全部财产情况。</p></div></div>
+<details class="originals"><summary>底本注释（1 条，点击展开）</summary><ol><li>〔1〕旧中国农村中有许多的公共土地。有些是政治性的，例如一些区乡政府所有的土地。有些是宗族性的，例如各姓祠堂所有的土地。有些是宗教性的，例如佛教、道教、天主教、伊斯兰教的寺、观、教堂、清真寺所有的土地。有些是社会救济或者社会公益性的，例如义仓的土地和为修桥补路而设置的土地。有些是教育性的，例如学田。所有这些土地，大部分都掌握在地主富农手里，只有一小部分，农民有权干预。</li></ol></details>
+<div class="outro"><h2>读完再想一想</h2><ol><li>回顾作者提出的问题、判断依据和实际措施。</li><li>哪些结论依赖当时的历史条件？哪些分析方法可以结合现实检验？</li></ol></div>
+<footer>底本：第一卷第 1015—1048 行；页尾为底本注释。旁批是解读，非原文。</footer>
+</div>
+<script>
+  var b=document.getElementById('toggle');
+  b.addEventListener('click',function(){
+    document.body.classList.toggle('hide-notes');
+    b.textContent=document.body.classList.contains('hide-notes')?'显示批注':'隐藏批注';
+  });
+</script>
+</body>
+</html>

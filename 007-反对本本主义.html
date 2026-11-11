@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反对本本主义 · 旁批</title>
+<style>
+:root{
+  --ink:#1f1c18; --sub:#6b6357; --line:#e0d9cc; --bg:#faf7f0;
+  --paper:#fffdf8; --note-bg:#f4f1e8; --note-line:#b8975a; --accent:#8a2f2a;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,"Microsoft YaHei",serif;
+  font-size:17px;line-height:1.95;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px;}
+header{border-bottom:2px solid var(--ink);padding:44px 0 20px;margin-bottom:8px;}
+.kicker{font-size:13px;letter-spacing:.18em;color:var(--sub);
+  font-family:system-ui,sans-serif;margin-bottom:12px;}
+h1{font-size:32px;margin:0 0 10px;font-weight:700;letter-spacing:.02em;}
+.meta{font-size:14px;color:var(--sub);font-family:system-ui,sans-serif;}
+.meta span{margin-right:16px;}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;
+  border-bottom:1px solid var(--line);margin-bottom:28px;
+  font-family:system-ui,sans-serif;font-size:13px;color:var(--sub);}
+button{font-family:system-ui,sans-serif;font-size:13px;background:var(--paper);
+  color:var(--ink);border:1px solid var(--line);border-radius:4px;
+  padding:6px 14px;cursor:pointer;}
+button:hover{border-color:var(--ink);}
+
+/* 目录 */
+.toc{background:var(--paper);border:1px solid var(--line);border-radius:5px;
+  padding:18px 24px;margin:0 0 40px;font-family:system-ui,sans-serif;font-size:14px;}
+.toc h2{font-size:12px;letter-spacing:.16em;color:var(--sub);margin:0 0 12px;font-weight:600;}
+.toc ol{margin:0;padding-left:1.5em;columns:2;column-gap:32px;}
+.toc li{margin-bottom:6px;line-height:1.7;}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line);}
+.toc a:hover{color:var(--accent);}
+
+/* 题解 */
+.abstract{background:var(--paper);border:1px solid var(--line);
+  border-left:4px solid var(--accent);padding:20px 24px;margin:0 0 40px;
+  font-size:15.5px;line-height:1.85;}
+.abstract h2{font-size:13px;letter-spacing:.14em;color:var(--accent);margin:0 0 12px;
+  font-family:system-ui,sans-serif;font-weight:600;}
+.abstract p{margin:0;}
+
+/* 章节标题 */
+.sechead{border-top:2px solid var(--ink);margin-top:56px;padding-top:26px;}
+.sechead h2{font-size:23px;margin:0 0 4px;letter-spacing:.01em;}
+.sechead .no{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.18em;
+  color:var(--sub);display:block;margin-bottom:8px;}
+.subhead{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;}
+.subhead h3{font-size:17.5px;margin:0;color:var(--accent);letter-spacing:.01em;}
+
+/* 行 */
+.row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 34px;
+  padding:20px 0;border-top:1px solid var(--line);}
+.row.plain{border-top:none;padding-top:6px;}
+.row:first-of-type{border-top:none;}
+.text p{margin:0;text-indent:2em;max-width:660px;}
+.text p.flush{text-indent:0;}
+.note{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  font-size:13.5px;line-height:1.8;color:#3d3830;background:var(--note-bg);
+  border-left:3px solid var(--note-line);border-radius:0 4px 4px 0;
+  padding:12px 14px;align-self:start;}
+.note .tag{display:inline-block;font-size:10.5px;letter-spacing:.12em;color:#fff;
+  background:var(--note-line);border-radius:3px;padding:1px 7px;margin-bottom:8px;}
+.note p{margin:0 0 8px;}
+.note p:last-child{margin-bottom:0;}
+.note b{color:var(--accent);font-weight:600;}
+
+body.hide-notes .note{display:none;}
+body.hide-notes .row{grid-template-columns:minmax(0,1fr);max-width:680px;}
+
+/* 页尾 */
+details.originals{margin-top:56px;border-top:1px solid var(--line);padding-top:20px;
+  font-family:system-ui,sans-serif;font-size:13.5px;line-height:1.8;color:#3d3830;}
+details.originals summary{cursor:pointer;color:var(--sub);font-size:13px;
+  letter-spacing:.06em;margin-bottom:12px;}
+details.originals ol{padding-left:1.6em;margin:0;}
+details.originals li{margin-bottom:9px;}
+.outro{margin-top:56px;padding-top:32px;border-top:2px solid var(--ink);}
+.outro h2{font-size:20px;margin:0 0 18px;}
+.outro ol{padding-left:1.4em;margin:0;font-size:16px;}
+.outro li{margin-bottom:12px;}
+.outro li b{color:var(--accent);}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+  font-family:system-ui,sans-serif;font-size:13px;color:var(--sub);line-height:1.8;}
+footer code{background:var(--note-bg);padding:1px 5px;border-radius:3px;font-size:12px;}
+
+@media (max-width:820px){
+  body{font-size:16.5px;}
+  .wrap{padding:0 16px 60px;}
+  h1{font-size:25px;}
+  .toc ol{columns:1;}
+  .row{grid-template-columns:minmax(0,1fr);gap:14px 0;padding:20px 0;}
+  .text p{max-width:none;}
+}
+</style>
+</head>
+<body><nav aria-label="篇目导航" style="max-width:1080px;margin:0 auto;padding:18px 24px 0;display:flex;gap:24px;flex-wrap:wrap;font:14px system-ui,sans-serif"><a href="index.html">← 返回目录</a> <a href="006-星星之火，可以燎原.html">上一篇</a> <a href="008-必须注意经济工作.html">下一篇 →</a></nav>
+<div class="wrap">
+<header>
+  <div class="kicker">毛选每日精读 · 007</div>
+  <h1>反对本本主义</h1>
+  <div class="meta"><span>《毛泽东选集》第一卷</span></div>
+</header>
+<div class="bar">
+  <button id="toggle">隐藏批注</button>
+  <span>正文全文照录底本，左为原文，右为我的批注。共 13 条批注。</span>
+</div>
+<div class="abstract"><h2>题 解</h2><p>毛泽东的这篇文章是为了反对当时红军中的教条主义思想而写的。那时没有用“教条主义”这个名称，而叫它做“本本主义”。</p></div>
+<nav class="toc"><h2>本 篇 目 录</h2><ol><li><a href="#sec1">一　没有调查，没有发言权</a></li><li><a href="#sec2">二　调查就是解决问题</a></li><li><a href="#sec3">三　反对本本主义</a></li><li><a href="#sec4">四　离开实际调查就要产生唯心 的阶级估量和唯心的工作指 导，那末，它的结果，不是机 会主义，便是盲动主义</a></li><li><a href="#sec5">五　社会经济调查，是为了得到 正确的阶级估量，接着定出 正确的斗争策略</a></li><li><a href="#sec6">六　中国革命斗争的胜利要靠 中国同志了解中国情况</a></li><li><a href="#sec7">七　调查的技术</a></li></ol></nav>
+<div class="sechead" id="sec1"><span class="no">第 1 节</span><h2>一　没有调查，没有发言权</h2></div>
+<div class="row"><div class="text"><p>你对于某个问题没有调查，就停止你对于某个问题的发言权。这不太野蛮了吗？一点也不野蛮。你对那个问题的现实情况和历史情况既然没有调查，不知底里，对于那个问题的发言便一定是瞎说一顿。瞎说一顿之不能解决问题是大家明了的，那末，停止你的发言权有什么不公道呢？许多的同志都成天地闭着眼睛在那里瞎说，这是共产党员的耻辱，岂有共产党员而可以闭着眼睛瞎说一顿的吗？</p></div><div class="note"><span class="tag">★ 没有调查，没有发言权</span><p>作者用强烈措辞批评不了解现实和历史便发表判断。方法重点是：对具体问题负责任地发言，需要先接触事实、说清信息来源与认识边界。</p></div></div>
+<div class="row plain"><div class="text"><p>要不得！</p></div></div>
+<div class="row plain"><div class="text"><p>要不得！</p></div></div>
+<div class="row plain"><div class="text"><p>注重调查！</p></div></div>
+<div class="row plain"><div class="text"><p>反对瞎说！</p></div></div>
+<div class="sechead" id="sec2"><span class="no">第 2 节</span><h2>二　调查就是解决问题</h2></div>
+<div class="row"><div class="text"><p>你对于那个问题不能解决吗？那末，你就去调查那个问题的现状和它的历史吧！你完完全全调查明白了，你对那个问题就有解决的办法了。一切结论产生于调查情况的末尾，而不是在它的先头。只有蠢人，才是他一个人，或者邀集一堆人，不作调查，而只是冥思苦索地“想办法”，“打主意”。须知这是一定不能想出什么好办法，打出什么好主意的。换一句话说，他一定要产生错办法和错主意。</p></div><div class="note"><span class="tag">调查与解决问题</span><p>作者强调调查现状和历史，认为问题不清往往是解决受阻的原因。调查不能自动保证答案正确，但能帮助区分事实、原因和待验证假设。</p></div></div>
+<div class="row"><div class="text"><p>许多巡视员，许多游击队的领导者，许多新接任的工作干部，喜欢一到就宣布政见，看到一点表面，一个枝节，就指手画脚地说这也不对，那也错误。这种纯主观地“瞎说一顿”，实在是最可恶没有的。他一定要弄坏事情，一定要失掉群众，一定不能解决问题。</p></div><div class="note"><span class="tag">先听再决定</span><p>新到任就根据表面现象宣布政策，容易忽略地方差异。可操作的方法是先访谈相关人员、查看一手资料，并向不同立场的人核对，再制定方案。</p></div></div>
+<div class="row plain"><div class="text"><p>许多做领导工作的人，遇到困难问题，只是叹气，不能解决。他恼火，请求调动工作，理由是“才力小，干不下”。这是懦夫讲的话。迈开你的两脚，到你的工作范围的各部分各地方去走走，学个孔夫子的“每事问”，任凭什么才力小也能解决问题，因为你未出门时脑子是空的，归来时脑子已经不是空的了，已经载来了解决问题的各种必要材料，问题就是这样子解决了。一定要出门吗？也不一定，可以召集那些明了情况的人来开个调查会，把你所谓困难问题的“来源”找到手，“现状”弄明白，你的这个困难问题也就容易解决了。</p></div></div>
+<div class="row plain"><div class="text"><p>调查就像“十月怀胎”，解决问题就像“一朝分娩”。调查就是解决问题。</p></div></div>
+<div class="sechead" id="sec3"><span class="no">第 3 节</span><h2>三　反对本本主义</h2></div>
+<div class="row"><div class="text"><p>以为上了书的就是对的，文化落后的中国农民至今还存着这种心理。不谓共产党内讨论问题，也还有人开口闭口“拿本本来”。我们说上级领导机关的指示是正确的，决不单是因为它出于“上级领导机关”，而是因为它的内容是适合于斗争中客观和主观情势的，是斗争所需要的。不根据实际情况进行讨论和审察，一味盲目执行，这种单纯建立在“上级”观念上的形式主义的态度是很不对的。为什么党的策略路线总是不能深入群众，就是这种形式主义在那里作怪。盲目地表面上完全无异议地执行上级的指示，这不是真正在执行上级的指示，这是反对上级指示或者对上级指示怠工的最妙方法。</p></div><div class="note"><span class="tag">反对机械套书</span><p>作者批评把书面结论当作不必检验的现成答案。反对本本主义不等于不要阅读，而是把理论当作理解现实和提出问题的工具，再用调查检验其适用性。</p></div></div>
+<div class="row plain"><div class="text"><p>本本主义的社会科学研究法也同样是最危险的，甚至可能走上反革命的道路，中国有许多专门从书本上讨生活的从事社会科学研究的共产党员，不是一批一批地成了反革命吗？</p></div></div>
+<div class="row plain"><div class="text"><p>就是明显的证据。我们说马克思主义是对的，决不是因为马克思这个人是什么“先哲”，而是因为他的理论，在我们的实践中，在我们的斗争中，证明了是对的。我们的斗争需要马克思主义。我们欢迎这个理论，丝毫不存什么“先哲”一类的形式的甚至神秘的念头在里面。读过马克思主义“本本”的许多人，成了革命叛徒，那些不识字的工人常常能够很好地掌握马克思主义。马克思主义的“本本”是要学习的，但是必须同我国的实际情况相结合。我们需要“本本”，但是一定要纠正脱离实际情况的本本主义。</p></div></div>
+<div class="row plain"><div class="text"><p>怎样纠正这种本本主义？只有向实际情况作调查。</p></div></div>
+<div class="sechead" id="sec4"><span class="no">第 4 节</span><h2>四　离开实际调查就要产生唯心 的阶级估量和唯心的工作指 导，那末，它的结果，不是机 会主义，便是盲动主义</h2></div>
+<div class="row"><div class="text"><p>你不相信这个结论吗？事实要强迫你信。你试试离开实际调查去估量政治形势，去指导斗争工作，是不是空洞的唯心的呢？这种空洞的唯心的政治估量和工作指导，是不是要产生机会主义错误，或者盲动主义错误呢？一定要弄出错误。这并不是他在行动之前不留心计划，而是他于计划之前不留心了解社会实际情况，这是红军游击队里时常遇见的。那些李逵式的官长，看见弟兄们犯事，就懵懵懂懂地乱处置一顿。结果，犯事人不服，闹出许多纠纷，领导者的威信也丧失干净，这不是红军里常见的吗？</p></div><div class="note"><span class="tag">未经调查的估计</span><p>文章认为离开调查容易出现保守和冒进两种相反错误。一个低估机会，一个高估能力，都可能来自同一缺陷：没有充分了解事实。</p></div></div>
+<div class="row plain"><div class="text"><p>必须洗刷唯心精神，防止一切机会主义盲动主义错误出现，才能完成争取群众战胜敌人的任务。必须努力作实际调查，才能洗刷唯心精神。</p></div></div>
+<div class="sechead" id="sec5"><span class="no">第 5 节</span><h2>五　社会经济调查，是为了得到 正确的阶级估量，接着定出 正确的斗争策略</h2></div>
+<div class="row"><div class="text"><p>为什么要作社会经济调查？我们就是这样回答。因此，作为我们社会经济调查的对象的是社会的各阶级，而不是各种片断的社会现象。近来红军第四军的同志们一般的都注意调查工作了，但是很多人的调查方法是错误的。调查的结果就像挂了一篇狗肉账，像乡下人上街听了许多新奇故事，又像站在高山顶上观察人民城郭。这种调查用处不大，不能达到我们的主要目的。我们的主要目的，是要明了社会各阶级的政治经济情况。我们调查所要得到的结论，是各阶级现在的以及历史的盛衰荣辱的情况。举例来说，我们调查农民成分时，不但要知道自耕农，半自耕农，佃农，这些以租佃关系区别的各种农民的数目有多少，我们尤其要知道富农，中农，贫农，这些以阶级区别阶层区别的各种农民的数目有多少。我们调查商人成分，不但要知道粮食业、衣服业、药材业等行业的人数各有多少，尤其要调查小商人、中等商人、大商人各有多少。我们不仅要调查各业的情况，尤其要调查各业内部的阶级情况。我们不仅要调查各业之间的相互关系，尤其要调查各阶级之间的相互关系。我们调查工作的主要方法是解剖各种社会阶级，我们的终极目的是要明了各种阶级的相互关系，得到正确的阶级估量，然后定出我们正确的斗争策略，确定哪些阶级是革命斗争的主力，哪些阶级是我们应当争取的同盟者，哪些阶级是要打倒的。我们的目的完全在这里。</p></div><div class="note"><span class="tag">调查要服务问题</span><p>作者把社会经济调查与阶级估量、政策选择联系起来。现代研究也需要明确调查目的、对象和判断标准；原文所列阶级类别具有特定历史语境。</p></div></div>
+<div class="row plain"><div class="text"><p>什么是调查时要注意的社会阶级？下面那些就是：</p></div></div>
+<div class="row plain"><div class="text"><p>工业无产阶级</p></div></div>
+<div class="row plain"><div class="text"><p>手工业工人</p></div></div>
+<div class="row plain"><div class="text"><p>雇农</p></div></div>
+<div class="row plain"><div class="text"><p>贫农</p></div></div>
+<div class="row plain"><div class="text"><p>城市贫民</p></div></div>
+<div class="row plain"><div class="text"><p>游民</p></div></div>
+<div class="row plain"><div class="text"><p>手工业者</p></div></div>
+<div class="row plain"><div class="text"><p>小商人</p></div></div>
+<div class="row plain"><div class="text"><p>中农</p></div></div>
+<div class="row plain"><div class="text"><p>富农</p></div></div>
+<div class="row plain"><div class="text"><p>地主阶级</p></div></div>
+<div class="row plain"><div class="text"><p>商业资产阶级</p></div></div>
+<div class="row plain"><div class="text"><p>工业资产阶级</p></div></div>
+<div class="row plain"><div class="text"><p>这些阶级（有的是阶层）的状况，都是我们调查时要注意的。在我们暂时的工作区域中所没有的，只是工业无产阶级和工业资产阶级，其余都是经常碰见的。我们的斗争策略就是对这许多阶级阶层的策略。</p></div></div>
+<div class="row"><div class="text"><p>我们从前的调查还有一个极大的缺点，就是偏于农村而不注意城市，以致许多同志对城市贫民和商业资产阶级这二者的策略始终模糊。斗争的发展使我们离开山头跑向平地了，我们的身子早已下山了，但是我们的思想依然还在山上。我们要了解农村，也要了解城市，否则将不能适应革命斗争的需要。</p></div><div class="note"><span class="tag">检查盲区</span><p>作者承认此前调查偏农村而忽视城市。调查不只看熟悉的人群；要主动列出被遗漏的群体，核对他们的经历是否改变结论。</p></div></div>
+<div class="sechead" id="sec6"><span class="no">第 6 节</span><h2>六　中国革命斗争的胜利要靠 中国同志了解中国情况</h2></div>
+<div class="row plain"><div class="text"><p>我们的斗争目的是要从民权主义转变到社会主义。我们的任务第一步是，争取工人阶级的大多数，发动农民群众和城市贫民，打倒地主阶级，打倒帝国主义，打倒国民党政权，完成民权主义革命。由这种斗争的发展，跟着就要执行社会主义革命的任务。这些伟大的革命任务的完成不是简单容易的，它全靠无产阶级政党的斗争策略的正确和坚决。倘若无产阶级政党的斗争策略是错误的，或者是动摇犹豫的，那末，革命就非走向暂时的失败不可。须知资产阶级政党也是天天在那里讨论斗争策略的，他们的问题是怎样在工人阶级中传播改良主义影响，使工人阶级受他们的欺骗，而脱离共产党的领导，怎样争取富农去消灭贫农的暴动，怎样组织流氓去镇压革命等等。在这样日益走向尖锐的短兵相接的阶级斗争的形势之下，无产阶级要取得胜利，就完全要靠他的政党——共产党的斗争策略的正确和坚决。共产党的正确而不动摇的斗争策略，决不是少数人坐在房子里能够产生的，它是要在群众的斗争过程中才能产生的，这就是说要在实际经验中才能产生。因此，我们需要时时了解社会情况，时时进行实际调查。那些具有一成不变的保守的形式的空洞乐观的头脑的同志们，以为现在的斗争策略已经是再好没有了，党的第六次全国代表大会的“本本”保障了永久的胜利，只要遵守既定办法就无往而不胜利。这些想法是完全错误的，完全不是共产党人从斗争中创造新局面的思想路线，完全是一种保守路线。这种保守路线如不根本丢掉，将会给革命造成很大损失，也会害了这些同志自己。红军中显然有一部分同志是安于现状，不求甚解，空洞乐观，提倡所谓“无产阶级就是这样”的错误思想，饱食终日，坐在机关里面打瞌睡，从不肯伸只脚到社会群众中去调查调查。对人讲话一向是那几句老生常谈，使人厌听。我们要大声疾呼，唤醒这些同志：</p></div></div>
+<div class="row plain"><div class="text"><p>速速改变保守思想！</p></div></div>
+<div class="row plain"><div class="text"><p>换取共产党人的进步的斗争思想！</p></div></div>
+<div class="row plain"><div class="text"><p>到斗争中去！</p></div></div>
+<div class="row plain"><div class="text"><p>到群众中作实际调查去！</p></div></div>
+<div class="sechead" id="sec7"><span class="no">第 7 节</span><h2>七　调查的技术</h2></div>
+<div class="row plain"><div class="text"><p>（1）要开调查会作讨论式的调查</p></div></div>
+<div class="row"><div class="text"><p>只有这样才能近于正确，才能抽出结论。那种不开调查会，不作讨论式的调查，只凭一个人讲他的经验的方法，是容易犯错误的。那种只随便问一下子，不提出中心问题在会议席上经过辩论的方法，是不能抽出近于正确的结论的。</p></div><div class="note"><span class="tag">讨论式调查</span><p>作者主张调查会，让多位知情者讨论、互相补充和纠正。优点是能比较不同经验；也应注意权力差异可能让部分人不敢发言，可辅以单独访谈。</p></div></div>
+<div class="row plain"><div class="text"><p>（2）调查会到些什么人？</p></div></div>
+<div class="row"><div class="text"><p>要是能深切明了社会经济情况的人。以年龄说，老年人最好，因为他们有丰富的经验，不但懂得现状，而且明白因果。有斗争经验的青年人也要，因为他们有进步的思想，有锐利的观察。以职业说，工人也要，农民也要，商人也要，知识分子也要，有时兵士也要，流氓也要。自然，调查某个问题时，和那个问题无关的人不必在座，如调查商业时，工农学各业不必在座。</p></div><div class="note"><span class="tag">寻找不同知情者</span><p>作者强调选择了解情况的人并听取不同年龄的经验。今天还应覆盖不同身份和利益方，避免只听声音最响或最方便接触的人。</p></div></div>
+<div class="row plain"><div class="text"><p>（3）开调查会人多好还是人少好？</p></div></div>
+<div class="row plain"><div class="text"><p>看调查人的指挥能力。那种善于指挥的，可以多到十几个人或者二十几个人。人多有人多的好处，就是在做统计时（如征询贫农占农民总数的百分之几），在做结论时（如征询土地分配平均分好还是差别分好），能得到比较正确的回答。自然人多也有人多的坏处，指挥能力欠缺的人会无法使会场得到安静。究竟人多人少，要依调查人的情况决定。但是至少需要三人，不然会囿于见闻，不符合真实情况。</p></div></div>
+<div class="row plain"><div class="text"><p>（4）要定调查纲目</p></div></div>
+<div class="row"><div class="text"><p>纲目要事先准备，调查人按照纲目发问，会众口说。不明了的，有疑义的，提起辩论。所谓“调查纲目”，要有大纲，还要有细目，如“商业”是个大纲，“布匹”，“粮食”，“杂货”，“药材”都是细目，布匹下再分“洋布”，“土布”，“绸缎”各项细目。</p></div><div class="note"><span class="tag">带着提纲去调查</span><p>提纲帮助系统询问、发现疑点并追问。提纲不应替代倾听：当受访者提出预料之外的问题，应允许调整问题和记录反例。</p></div></div>
+<div class="row plain"><div class="text"><p>（5）要亲身出马</p></div></div>
+<div class="row"><div class="text"><p>凡担负指导工作的人，从乡政府主席到全国中央政府主席，从大队长到总司令，从支部书记到总书记，一定都要亲身从事社会经济的实际调查，不能单靠书面报告，因为二者是两回事。</p></div><div class="note"><span class="tag">亲身接触实际</span><p>作者强调承担指导责任的人要亲自调查。直接接触可以减少层层转述的损耗，但个人观察仍可能片面，应和书面数据、其他人的经验交叉核对。</p></div></div>
+<div class="row plain"><div class="text"><p>（6）要深入</p></div></div>
+<div class="row"><div class="text"><p>初次从事调查工作的人，要作一两回深入的调查工作，就是要了解一处地方（例如一个农村、一个城市），或者一个问题（例如粮食问题、货币问题）的底里。深切地了解一处地方或者一个问题了，往后调查别处地方、别个问题，便容易找到门路了。</p></div><div class="note"><span class="tag">调查要深入</span><p>作者建议先完整调查一个地方，熟悉各层面关系，而非到处浅尝。深描能发现机制，但一个案例未必代表整体，还需比较其他案例。</p></div></div>
+<div class="row plain"><div class="text"><p>（7）要自己做记录</p></div></div>
+<div class="row"><div class="text"><p>调查不但要自己当主席，适当地指挥调查会的到会人，而且要自己做记录，把调查的结果记下来。假手于人是不行的。</p></div><div class="note"><span class="tag">自己记录</span><p>作者强调亲手记录，以便了解材料和保留细节。现代实践可使用笔记或经同意的录音，并区分原话、观察、解释，保护受访者隐私。</p></div></div>
+<details class="originals"><summary>底本注释（8 条，点击展开）</summary><ol><li>〔1〕一九三一年四月二日毛泽东在《总政治部关于调查人口和土地状况的通知》中，对“没有调查，没有发言权”的论断作了补充和发展，提出“我们的口号是：一，不做调查没有发言权。二，不做正确的调查同样没有发言权。”</li><li>〔2〕见《论语·八佾》。原文是：“子入太庙，每事问。”</li><li>〔3〕李逵是《水浒传》中的一个英雄人物。他朴直豪爽，对农民革命事业很忠诚，但是处事鲁莽。</li><li>〔4〕毛泽东历来重视调查工作，把进行社会调查作为领导工作的首要任务和决定政策的基础。在毛泽东的倡导下，红军第四军的调查工作逐渐地开展起来。毛泽东还把进行社会调查规定为工作制度，红军政治部制订了详细的调查表，包括群众斗争状况、反动派状况、经济生活情况和农村各阶级占有土地的情况等项目。红军每到一个地方，都首先要弄清当地的阶级关系状况，然后再提出切合群众需要的口号。</li><li>〔5〕这里是指中农。</li><li>〔6〕见本卷《中国社会各阶级的分析》注。</li><li>〔7〕这里所说的山头指江西、湖南边界的井冈山地区，平地指江西南部、福建西部地区。一九二九年一月，毛泽东、朱德率领红军第四军的主力，自井冈山出发，向江西南部、福建西部进军，开辟赣南、闽西两大革命根据地。</li><li>〔8〕指一九二八年六月至七月召开的中国共产党第六次全国代表大会通过的各项决议案。一九二九年初，红军第四军前敌委员会曾经把这些决议案汇集印成单行本，发给红军和地方的党组织。</li></ol></details>
+<div class="outro"><h2>读完再想一想</h2><ol><li>回顾作者提出的问题、判断依据和实际措施。</li><li>哪些结论依赖当时的历史条件？哪些分析方法可以结合现实检验？</li></ol></div>
+<footer>底本：第一卷第 839—958 行；页尾为底本注释。旁批是解读，非原文。</footer>
+</div>
+<script>
+  var b=document.getElementById('toggle');
+  b.addEventListener('click',function(){
+    document.body.classList.toggle('hide-notes');
+    b.textContent=document.body.classList.contains('hide-notes')?'显示批注':'隐藏批注';
+  });
+</script>
+</body>
+</html>
